@@ -10,7 +10,7 @@
 class Funl < Formula
   desc "FunL language, regex engine and ISO Prolog on one backtracking machine"
   homepage "https://github.com/edadma/funl"
-  version "0.0.11"
+  version "0.0.12"
   license "ISC"
 
   depends_on "libuv"
@@ -19,7 +19,7 @@ class Funl < Formula
   on_macos do
     on_arm do
       url "https://github.com/edadma/funl/releases/download/v#{version}/funl-#{version}-macos-arm64.tar.gz"
-      sha256 "3df553c33e1c29d72fff0b10af26c77711cc3b1d7bd6c68240388c0bf6b9ec2d"
+      sha256 "68890e65d931cd4d6f08fff1795bfe88af49044f5fbd9ec400377f1e149af683"
     end
   end
 
