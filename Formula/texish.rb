@@ -13,7 +13,7 @@
 class Texish < Formula
   desc "TeX-style typesetting engine that renders documents to PDF"
   homepage "https://texish.edadma.dev"
-  version "0.34.23"
+  version "0.34.24"
   license "ISC"
 
   depends_on "cairo"
@@ -23,18 +23,18 @@ class Texish < Formula
   on_macos do
     on_arm do
       url "https://github.com/edadma/texish/releases/download/v#{version}/texish-#{version}-macos-arm64"
-      sha256 "7ef5785659af29c7aa860e33ebabca678a3adbe1efd83afca63f4841dc35f827"
+      sha256 "d768414aab495df88705fe094260a75763058a2907c16738d87168809f57739f"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/edadma/texish/releases/download/v#{version}/texish-#{version}-linux-x86_64"
-      sha256 "b27f387506f3db21797be7a16b495f27fe54016d515d8ef9c08ce13a910bf2fe"
+      sha256 "933bb7d87211bf00ffb2fb2c6b9e16e2efda6b7d76c2dabc31971633f96d46b0"
     end
     on_arm do
       url "https://github.com/edadma/texish/releases/download/v#{version}/texish-#{version}-linux-arm64"
-      sha256 "108798a667bcefdf712ecb4588adf5361b56ac952bea29bf5eb98941cd83d611"
+      sha256 "5d0555a05bc5898fc0a1815bd0cd72699630f8a90f89b8c1b1e8ab3b0f5cddac"
     end
   end
 
@@ -46,7 +46,7 @@ class Texish < Formula
   # *resource's* own version (Resource#version), not the formula's, and it is nil while the block is
   # being evaluated — so `#{version}` here would silently produce `.../download/v/texish--share.tar.gz`.
   resource "share" do
-    url "https://github.com/edadma/texish/releases/download/v0.34.23/texish-0.34.23-share.tar.gz"
+    url "https://github.com/edadma/texish/releases/download/v0.34.24/texish-0.34.24-share.tar.gz"
     sha256 "f18d6dd89c30d680001f14cc5202126ce017f34a6ca03be0828de7297d299265"
   end
 
