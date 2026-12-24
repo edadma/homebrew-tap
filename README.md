@@ -16,20 +16,6 @@ brew trust edadma/tap
 
 ## Available Formulae
 
-### juicer
-
-A small, cross-platform static site generator for Scala 3 — markdown and squiggly templates, themes,
-and an asset pipeline over `sass` and `esbuild`.
-
-```
-brew install edadma/tap/juicer
-```
-
-Both tools come with it: juicer shells out to `sass` and `esbuild` rather than vendoring either, so a
-site gets the current version of each.
-
-macOS on Apple silicon, and Linux on x86_64 and arm64.
-
 ### texish
 
 A TeX-style typesetting engine that renders documents to PDF — Knuth–Plass line breaking, an
@@ -67,6 +53,13 @@ brew install --cask edadma/tap/roamer
 This only needs to be done once per install/upgrade. After that, Roamer will open normally.
 
 ## Elsewhere
+
+**juicer** has moved to the tap of the language it is now written in:
+
+```
+brew uninstall juicer
+brew install sysl-lang/tap/juicer
+```
 
 **sysl** used to live here and does not any more — it has its own tap:
 
