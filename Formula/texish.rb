@@ -1,76 +1,52 @@
-# Homebrew formula for the texish command-line tool.
-#
-# This is a template: `tools/brew-formula.sh <version>` fills in the version and the four SHA256
-# fields from the assets the "Release binaries" workflow attaches, and the release workflow runs it
-# and pushes the result to Formula/texish.rb in the edadma/homebrew-tap repository. See README.md in
-# this directory.
-#
-# The formula installs a prebuilt binary rather than building from source, because building means
-# a JDK, sbt, Scala Native's LLVM toolchain and a full compile — a lot to ask of a package that
-# ships as one static-ish executable. Cairo, FreeType and libjpeg-turbo remain runtime dependencies
-# because the binary links against them.
-
 class Texish < Formula
-  desc "TeX-style typesetting engine that renders documents to PDF"
-  homepage "https://texish.edadma.dev"
-  version "0.34.24"
-  license "ISC"
+  desc "Typesetting engine with a macro language, writing PDF and PNG"
+  homepage "https://github.com/texish/texish"
+  version "0.0.1"
+  license all_of: ["ISC", "MIT", "OFL-1.1", "Unicode-3.0", :cannot_represent]
 
+  # `packaging/archives.py` writes this file into its output directory with the version and the checksum
+  # of the archive filled in. That copy goes into the tap.
+  #
+  # Versions 0.34 and older were of the earlier engine. They count as older than every one of this scheme.
+  version_scheme 1
+
+  # The archive has a program built for this machine alone.
+  depends_on arch: :arm64
   depends_on "cairo"
   depends_on "freetype"
-  depends_on "jpeg-turbo"
+  depends_on "libpng"
+  depends_on :macos
+  depends_on "oniguruma"
 
-  on_macos do
-    on_arm do
-      url "https://github.com/edadma/texish/releases/download/v#{version}/texish-#{version}-macos-arm64"
-      sha256 "d768414aab495df88705fe094260a75763058a2907c16738d87168809f57739f"
-    end
-  end
+  url "https://github.com/texish/texish/releases/download/v#{version}/texish-#{version}-macos-arm64.tar.xz"
+  sha256 "b2cbc84b5cf4dab9ad14660208fa6e5a851990a3b5a157b3a5327436a2509602"
 
-  on_linux do
-    on_intel do
-      url "https://github.com/edadma/texish/releases/download/v#{version}/texish-#{version}-linux-x86_64"
-      sha256 "933bb7d87211bf00ffb2fb2c6b9e16e2efda6b7d76c2dabc31971633f96d46b0"
-    end
-    on_arm do
-      url "https://github.com/edadma/texish/releases/download/v#{version}/texish-#{version}-linux-arm64"
-      sha256 "5d0555a05bc5898fc0a1815bd0cd72699630f8a90f89b8c1b1e8ab3b0f5cddac"
-    end
-  end
-
-  # The font catalogue and the packages, identical on every platform. Without it texish still
-  # renders an ordinary document from its compiled-in core; with it, the complex scripts, the CJK
-  # cuts and every package beyond base and document work too.
-  #
-  # The version is written out rather than interpolated: inside a resource block `version` is the
-  # *resource's* own version (Resource#version), not the formula's, and it is nil while the block is
-  # being evaluated — so `#{version}` here would silently produce `.../download/v/texish--share.tar.gz`.
-  resource "share" do
-    url "https://github.com/edadma/texish/releases/download/v0.34.24/texish-0.34.24-share.tar.gz"
-    sha256 "f18d6dd89c30d680001f14cc5202126ce017f34a6ca03be0828de7297d299265"
-  end
-
+  # The archive is a prefix: bin/texish, and share/texish with the packages, hyphenation patterns, grammars,
+  # lists of words and typefaces. The program finds share/texish, and share/texish-fonts, from where it is.
   def install
-    bin.install Dir["texish-*"].first => "texish"
-
-    resource("share").stage do
-      # The archive holds share/texish/{fonts,packages}. Homebrew descends into a staged archive's
-      # sole top-level directory, so the tree is reached as texish/ — but match both shapes rather
-      # than depend on that.
-      (share/"texish").install Pathname.glob("{,share/}texish").first.children
-    end
+    bin.install "bin/texish"
+    share.install "share/texish"
   end
 
-  # texish locates its own executable and looks upward for share/texish, so it finds the tree
-  # through the Cellar path as well as through the prefix's link farm — no wrapper, no environment
-  # variable. This test would fail if the resource landed anywhere else: usfm is not compiled in.
-  test do
-    (testpath/"probe.texish").write <<~EOS
-      \\use{usfm}
-      Hello from {\\font hebrew 12 regular שלום}.
+  def caveats
+    <<~EOS
+      More typefaces, among them EB Garamond, Gentium, and those for Chinese, Japanese, Korean,
+      Hebrew, Arabic and the scripts of India, are in a formula of their own:
+        brew install edadma/tap/texish-fonts
     EOS
+  end
 
-    system bin/"texish", testpath/"probe.texish"
-    assert_path_exists testpath/"probe.pdf"
+  test do
+    assert_match "texish #{version}", shell_output("#{bin}/texish --version")
+
+    # The package, its typeface and the grammar come from share/texish.
+    (testpath/"page.texish").write <<~'EOS'
+      \use{base}
+      \use{barcode}
+      A formula, $x^2 + \sqrt{y}$, and a bar code:
+      \isbn{978-1-4028-9462-6}
+    EOS
+    assert_empty shell_output("#{bin}/texish page.texish 2>&1 >/dev/null")
+    assert_path_exists testpath/"page.pdf"
   end
 end
