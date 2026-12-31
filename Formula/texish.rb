@@ -1,7 +1,7 @@
 class Texish < Formula
   desc "Typesetting engine with a macro language, writing PDF and PNG"
   homepage "https://github.com/texish/texish"
-  version "0.0.4"
+  version "0.0.5"
   license all_of: ["ISC", "MIT", "OFL-1.1", "Unicode-3.0", :cannot_represent]
 
   # `packaging/archives.py` writes this file into its output directory with the version and the checksum
@@ -20,7 +20,7 @@ class Texish < Formula
   depends_on "openssl@4"
 
   url "https://github.com/texish/texish/releases/download/v#{version}/texish-#{version}-macos-arm64.tar.xz"
-  sha256 "a04597488f899d0cac619f77f610489149f53c91fc8a2fcd284d43d9b62a5925"
+  sha256 "a3eb410066572c442c98c1b86d9d20ed783ecb9ead563ae65fe6628862ecdcfb"
 
   # The archive is a prefix: bin/texish, and share/texish with the packages, hyphenation patterns, grammars,
   # lists of words and typefaces. The program finds share/texish, and share/texish-fonts, from where it is.
@@ -42,9 +42,11 @@ class Texish < Formula
 
     # The package, its typeface and the grammar come from share/texish.
     (testpath/"page.texish").write <<~'EOS'
-      \use{base}
-      \use{barcode}
+      \usepackage{base}
+      \usepackage{barcode}
       A formula, $x^2 + \sqrt{y}$, and a bar code:
+
+      \medskip
       \isbn{978-1-4028-9462-6}
     EOS
     assert_empty shell_output("#{bin}/texish page.texish 2>&1 >/dev/null")
