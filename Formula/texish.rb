@@ -1,7 +1,7 @@
 class Texish < Formula
   desc "Typesetting engine with a macro language, writing PDF and PNG"
   homepage "https://github.com/texish/texish"
-  version "0.0.6"
+  version "0.0.7"
   license all_of: ["ISC", "MIT", "OFL-1.1", "Unicode-3.0", :cannot_represent]
 
   # `packaging/archives.py` writes this file into its output directory with the version and the checksum
@@ -20,7 +20,7 @@ class Texish < Formula
   depends_on "openssl@4"
 
   url "https://github.com/texish/texish/releases/download/v#{version}/texish-#{version}-macos-arm64.tar.xz"
-  sha256 "8b96267ab22edc4035c675cfd7b2fd5295e625b282672cc45c74e1ee06482117"
+  sha256 "5274ee544a8330a580f82e8e155aca03009b16dd3d4363481327cbf9a755b138"
 
   # The archive is a prefix: bin/texish, and share/texish with the packages, hyphenation patterns, grammars,
   # lists of words and typefaces. The program finds share/texish, and share/texish-fonts, from where it is.
